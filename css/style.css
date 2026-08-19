@@ -414,17 +414,9 @@ nav.wrap {
 
 .hero-actions {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   gap: 12px;
   margin-bottom: 58px;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  padding-bottom: 8px;
-  scrollbar-width: none;
-}
-
-.hero-actions::-webkit-scrollbar {
-  display: none;
 }
 
 /* Buttons */
@@ -436,8 +428,6 @@ nav.wrap {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  white-space: nowrap;
-  flex-shrink: 0;
   position: relative;
   overflow: hidden;
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
