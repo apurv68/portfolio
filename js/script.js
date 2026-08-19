@@ -455,3 +455,16 @@ if (navToggle) {
   navToggle.addEventListener('click', () => header.classList.toggle('open'));
   navLinks.forEach(link => link.addEventListener('click', () => header.classList.remove('open')));
 }
+
+/* Smart Email Router (Opens Gmail Web on Desktop & Native Gmail App on Mobile) */
+document.querySelectorAll('.email-link').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const isMobile = /Android|iPhone|iPad|iPod|Windows Phone/i.test(navigator.userAgent);
+    if (isMobile) {
+      window.location.href = 'mailto:apurvgoel68@gmail.com';
+    } else {
+      window.open('https://mail.google.com/mail/?view=cm&fs=1&to=apurvgoel68@gmail.com', '_blank', 'noopener,noreferrer');
+    }
+  });
+});
