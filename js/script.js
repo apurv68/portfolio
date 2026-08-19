@@ -127,42 +127,54 @@
   const target = { x: 0, y: 0 };
   const smooth = { x: 0, y: 0 };
 
-  // Desktop Mouse
-  window.addEventListener('mousemove', e => {
-    target.x = (e.clientX / window.innerWidth - 0.5) * 2;
-    target.y = -(e.clientY / window.innerHeight - 0.5) * 2;
-  }, { passive: true });
+  function handlePointer(clientX, clientY) {
+    target.x = (clientX / window.innerWidth - 0.5) * 3.2;
+    target.y = -(clientY / window.innerHeight - 0.5) * 3.2;
+  }
 
-  // Mobile Touch
+  // Desktop Mouse
+  window.addEventListener('mousemove', e => handlePointer(e.clientX, e.clientY), { passive: true });
+
+  // Mobile Touch Move & Tap
   window.addEventListener('touchstart', e => {
-    if (e.touches.length > 0) {
-      const t = e.touches[0];
-      target.x = (t.clientX / window.innerWidth - 0.5) * 2.5;
-      target.y = -(t.clientY / window.innerHeight - 0.5) * 2.5;
-    }
+    if (e.touches.length > 0) handlePointer(e.touches[0].clientX, e.touches[0].clientY);
   }, { passive: true });
 
   window.addEventListener('touchmove', e => {
-    if (e.touches.length > 0) {
-      const t = e.touches[0];
-      target.x = (t.clientX / window.innerWidth - 0.5) * 2.5;
-      target.y = -(t.clientY / window.innerHeight - 0.5) * 2.5;
-    }
+    if (e.touches.length > 0) handlePointer(e.touches[0].clientX, e.touches[0].clientY);
   }, { passive: true });
 
-  // Mobile Gyroscope Tilt & Orientation
-  if (window.DeviceOrientationEvent) {
-    window.addEventListener('deviceorientation', e => {
-      if (e.gamma !== null && e.beta !== null) {
-        // Gamma: left-to-right tilt in degrees [-90, 90]
-        // Beta: front-to-back tilt in degrees [-180, 180]
-        const gx = Math.max(-1, Math.min(1, e.gamma / 25));
-        const gy = Math.max(-1, Math.min(1, (e.beta - 40) / 25));
-        target.x = gx * 3.0;
-        target.y = gy * 3.0;
-      }
-    }, { passive: true });
+  // Mobile Gyroscope Tilt with iOS Permission Request
+  function handleOrientation(e) {
+    if (e.gamma !== null && e.beta !== null) {
+      // Gamma is left/right tilt [-90 to 90]
+      // Beta is front/back tilt [-180 to 180]
+      const gx = Math.max(-1.5, Math.min(1.5, e.gamma / 25));
+      const gy = Math.max(-1.5, Math.min(1.5, (e.beta - 45) / 25));
+      target.x = gx * 2.5;
+      target.y = gy * 2.5;
+    }
   }
+
+  function enableOrientation() {
+    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+      DeviceOrientationEvent.requestPermission()
+        .then(state => {
+          if (state === 'granted') {
+            window.addEventListener('deviceorientation', handleOrientation, { passive: true });
+          }
+        })
+        .catch(() => {});
+    } else if (window.DeviceOrientationEvent) {
+      window.addEventListener('deviceorientation', handleOrientation, { passive: true });
+    }
+  }
+
+  if (window.DeviceOrientationEvent) {
+    window.addEventListener('deviceorientation', handleOrientation, { passive: true });
+  }
+  window.addEventListener('touchstart', enableOrientation, { once: true, passive: true });
+  window.addEventListener('click', enableOrientation, { once: true, passive: true });
 
   /* ---- Window Resize ---- */
   window.addEventListener('resize', () => {
@@ -174,29 +186,29 @@
     ptMat.size = vp.isMobile ? 0.09 : 0.055;
   });
 
-  /* ---- Render Loop with continuous organic 3D flow & Camera Pan ---- */
+  /* ---- Render Loop with continuous organic 3D flow & Interactive Tilt ---- */
   function animate() {
     requestAnimationFrame(animate);
 
     const time = performance.now() * 0.001;
 
-    smooth.x += (target.x - smooth.x) * 0.06;
-    smooth.y += (target.y - smooth.y) * 0.06;
+    smooth.x += (target.x - smooth.x) * 0.07;
+    smooth.y += (target.y - smooth.y) * 0.07;
 
-    // Organic rotation + interactive tilt
-    particles.rotation.y = time * 0.04 + smooth.x * 0.45;
-    particles.rotation.x = Math.sin(time * 0.25) * 0.12 + smooth.y * 0.35;
+    // Organic rotation + dynamic left/right interactive tilt
+    particles.rotation.y = time * 0.04 + smooth.x * 0.65;
+    particles.rotation.x = Math.sin(time * 0.25) * 0.12 + smooth.y * 0.45;
     particles.rotation.z = Math.cos(time * 0.2) * 0.06;
 
-    torus.rotation.x = time * 0.12 + smooth.y * 0.25;
-    torus.rotation.y = time * 0.10 + smooth.x * 0.25;
+    torus.rotation.x = time * 0.12 + smooth.y * 0.35;
+    torus.rotation.y = time * 0.10 + smooth.x * 0.45;
 
-    ico.rotation.x = time * 0.16 + smooth.y * 0.2;
-    ico.rotation.z = time * 0.14 + smooth.x * 0.2;
+    ico.rotation.x = time * 0.16 + smooth.y * 0.3;
+    ico.rotation.z = time * 0.14 + smooth.x * 0.35;
 
-    // 3D Camera parallax shift (adjusts left-right on phone tilt / swipe)
-    camera.position.x = smooth.x * (vp.isMobile ? 1.1 : 0.6);
-    camera.position.y = smooth.y * (vp.isMobile ? 0.8 : 0.4);
+    // 3D Camera parallax shift (tilts left/right with phone gesture)
+    camera.position.x = smooth.x * (vp.isMobile ? 0.9 : 0.5);
+    camera.position.y = smooth.y * (vp.isMobile ? 0.7 : 0.3);
     camera.lookAt(0, 0, 0);
 
     renderer.render(scene, camera);
