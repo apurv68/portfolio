@@ -150,12 +150,16 @@
     }
   }, { passive: true });
 
-  // Mobile Gyroscope Tilt
+  // Mobile Gyroscope Tilt & Orientation
   if (window.DeviceOrientationEvent) {
     window.addEventListener('deviceorientation', e => {
       if (e.gamma !== null && e.beta !== null) {
-        target.x = (e.gamma / 40);
-        target.y = ((e.beta - 45) / 40);
+        // Gamma: left-to-right tilt in degrees [-90, 90]
+        // Beta: front-to-back tilt in degrees [-180, 180]
+        const gx = Math.max(-1, Math.min(1, e.gamma / 25));
+        const gy = Math.max(-1, Math.min(1, (e.beta - 40) / 25));
+        target.x = gx * 3.0;
+        target.y = gy * 3.0;
       }
     }, { passive: true });
   }
@@ -170,25 +174,30 @@
     ptMat.size = vp.isMobile ? 0.09 : 0.055;
   });
 
-  /* ---- Render Loop with continuous organic 3D flow ---- */
+  /* ---- Render Loop with continuous organic 3D flow & Camera Pan ---- */
   function animate() {
     requestAnimationFrame(animate);
 
     const time = performance.now() * 0.001;
 
-    smooth.x += (target.x - smooth.x) * 0.05;
-    smooth.y += (target.y - smooth.y) * 0.05;
+    smooth.x += (target.x - smooth.x) * 0.06;
+    smooth.y += (target.y - smooth.y) * 0.06;
 
     // Organic rotation + interactive tilt
-    particles.rotation.y = time * 0.04 + smooth.x * 0.35;
-    particles.rotation.x = Math.sin(time * 0.25) * 0.12 + smooth.y * 0.22;
+    particles.rotation.y = time * 0.04 + smooth.x * 0.45;
+    particles.rotation.x = Math.sin(time * 0.25) * 0.12 + smooth.y * 0.35;
     particles.rotation.z = Math.cos(time * 0.2) * 0.06;
 
-    torus.rotation.x = time * 0.12 + smooth.y * 0.2;
-    torus.rotation.y = time * 0.10 + smooth.x * 0.2;
+    torus.rotation.x = time * 0.12 + smooth.y * 0.25;
+    torus.rotation.y = time * 0.10 + smooth.x * 0.25;
 
-    ico.rotation.x = time * 0.16;
-    ico.rotation.z = time * 0.14;
+    ico.rotation.x = time * 0.16 + smooth.y * 0.2;
+    ico.rotation.z = time * 0.14 + smooth.x * 0.2;
+
+    // 3D Camera parallax shift (adjusts left-right on phone tilt / swipe)
+    camera.position.x = smooth.x * (vp.isMobile ? 1.1 : 0.6);
+    camera.position.y = smooth.y * (vp.isMobile ? 0.8 : 0.4);
+    camera.lookAt(0, 0, 0);
 
     renderer.render(scene, camera);
   }
