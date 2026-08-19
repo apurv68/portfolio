@@ -991,25 +991,20 @@ footer {
 
   .hero-actions {
     display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    gap: 10px;
+    flex-wrap: wrap;
+    gap: 8px;
     width: 100%;
     margin-bottom: 36px;
-    padding-bottom: 10px;
-    scrollbar-width: none;
-  }
-
-  .hero-actions::-webkit-scrollbar {
-    display: none;
   }
 
   .hero-actions .btn {
-    flex-shrink: 0;
-    font-size: 13px;
-    padding: 10px 18px;
+    width: auto;
+    display: inline-flex;
+    align-items: center;
+    font-size: 12.5px;
+    padding: 9px 15px;
     white-space: nowrap;
+    border-radius: 9px;
   }
 
   .stat-strip {
