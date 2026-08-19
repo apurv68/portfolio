@@ -10,11 +10,9 @@
   if (!canvas) return;
 
   function getViewport() {
-    return {
-      w: window.innerWidth,
-      h: window.innerHeight,
-      isMobile: window.innerWidth <= 768
-    };
+    const w = document.documentElement.clientWidth || window.innerWidth;
+    const h = window.innerHeight;
+    return { w, h, isMobile: w <= 768 };
   }
 
   let vp = getViewport();
