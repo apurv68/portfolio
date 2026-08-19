@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Apurv Goel — Software Engineer | Full Stack | Machine Learning</title>
+<meta name="description" content="Apurv Goel — Computer Science and Engineering undergraduate with hands-on experience building scalable full-stack applications and AI models using React.js, Node.js, Express.js, SQL/Supabase, and Python." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="assets/Apurv_Goel_Resume.pdf" type="application/pdf">
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div id="cursor">
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+</div>
+
+<!-- 3D WebGL Background Canvas -->
+<canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+<!-- Animated background orbs -->
+<div class="bg-orbs" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<header id="siteHeader">
+  <nav class="wrap">
+    <a href="#top" class="logo"><span class="logo-dot"></span>apurv<span class="mono">.dev</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about" data-nav>About</a></li>
+      <li><a href="#experience" data-nav>Experience</a></li>
+      <li><a href="#skills" data-nav>Skills</a></li>
+      <li><a href="#work" data-nav>Projects</a></li>
+      <li><a href="#education" data-nav>Education</a></li>
+      <li><a href="#achievements" data-nav>Achievements</a></li>
+      <li><a href="#contact" data-nav>Contact</a></li>
+    </ul>
+    <a href="assets/Apurv_Goel_Resume.pdf" class="nav-cta" target="_blank" rel="noopener" download="Apurv_Goel_Resume.pdf">↓ Resume</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" style="border-top:none;">
+    <div class="wrap hero-content">
+      <p class="eyebrow"><span id="typed-text"></span><span class="cursor-blink"></span></p>
+      <h1 class="hero-h1">
+        <span class="word">Apurv</span>&nbsp;<span class="word">Goel</span><br>
+        <span class="word accent-word">Software Engineer | Full Stack | Machine Learning,</span><br>
+        <span class="word">building&nbsp;scalable&nbsp;systems.</span>
+      </h1>
+      <p class="hero-sub">B.Tech Computer Science &amp; Engineering · ABES Institute of Technology (2023 – 2027)</p>
+      <p class="hero-pitch">Computer Science undergraduate with hands-on experience building scalable web applications using React.js, Node.js, Express.js, SQL/Supabase, and machine learning models. Software Engineer Intern at 30 Days Technologies (Bahadurgarh) engineering enterprise billing platforms.</p>
+      
+      <div class="hero-actions">
+        <a href="#work" class="btn btn-primary" id="hero-cta">View Projects →</a>
+        <a href="mailto:apurvgoel68@gmail.com" class="btn btn-ghost">✉ apurvgoel68@gmail.com</a>
+        <a href="tel:+918171274400" class="btn btn-ghost">📞 +91 8171274400</a>
+        <a href="https://www.linkedin.com/in/apurv-goel-721716295" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/apurv68" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat">
+          <div class="stat-num" data-count="5">5</div>
+          <div class="stat-label">Full-Stack &amp; AI Projects</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">30 Days Tech</div>
+          <div class="stat-label">Software Engineer Internship</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" data-count="2027">2027</div>
+          <div class="stat-label">Graduating Class (ABESIT)</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">8.0 SGPA</div>
+          <div class="stat-label">B.Tech Computer Science</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about">
+    <div class="wrap">
+      <div class="about-grid gsap-reveal">
+        <div class="about-text">
+          <p class="section-eyebrow mono">&lt;Summary /&gt;</p>
+          <h2 class="section-title" style="margin-bottom:24px;">Engineering scalable systems &amp; intelligent software.</h2>
+          <p>Computer Science and Engineering undergraduate with hands-on experience building scalable applications using <strong>React.js, Node.js, Express.js, SQL (PostgreSQL &amp; MySQL), Supabase, and Python</strong>.</p>
+          <p>Built with a strong foundation in <strong>Data Structures and Algorithms</strong>, <strong>Object-Oriented Programming</strong>, and robust <strong>authentication systems (JWT, bcrypt, Row-Level Security)</strong>. Experienced in developing full-stack enterprise billing modules during my Software Engineer Internship at <strong>30 Days Technologies</strong>.</p>
+          <p>Proven track record of engineering production-ready applications like <strong>Agribandhu</strong> (agricultural AI portal with TensorFlow &amp; Supabase RLS), <strong>Placement Drive Tracker</strong> (REST APIs &amp; Google Apps Script sync), and <strong>Lane Violation ANPR</strong> (OpenCV &amp; EasyOCR).</p>
+        </div>
+        <div class="about-facts glass-card tilt-card">
+          <div class="card-content">
+            <div class="row"><span class="k">Role Target</span><span class="v">Software Engineer · Full Stack · Machine Learning</span></div>
+            <div class="row"><span class="k">Degree</span><span class="v">B.Tech CSE (2023 – 2027)</span></div>
+            <div class="row"><span class="k">College</span><span class="v">ABES Institute of Technology (AKTU)</span></div>
+            <div class="row"><span class="k">SGPA</span><span class="v">8.0 / 10.0</span></div>
+            <div class="row"><span class="k">Email</span><span class="v"><a href="mailto:apurvgoel68@gmail.com" class="accent-link">apurvgoel68@gmail.com</a></span></div>
+            <div class="row"><span class="k">Phone</span><span class="v"><a href="tel:+918171274400" class="accent-link">+91 8171274400</a></span></div>
+            <div class="row"><span class="k">Location</span><span class="v">Shamli, Uttar Pradesh, India</span></div>
+            <div class="row"><span class="k">Status</span><span class="v available">Open to SDE Opportunities</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WORK EXPERIENCE ===== -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head gsap-reveal">
+        <p class="section-eyebrow mono">&lt;Experience /&gt;</p>
+        <h2 class="section-title">Professional Work Experience</h2>
+      </div>
+
+      <div class="project glass-card tilt-card gsap-reveal">
+        <div class="project-glow"></div>
+        <div class="card-content">
+          <div class="project-meta">
+            <span class="status-pill"><span class="pulse-dot"></span>Software Engineer Intern</span>
+            <span>·</span>
+            <span>30 Days Technologies · Bahadurgarh, Haryana, India</span>
+          </div>
+          <h3>30 Days Technologies — Full-Stack &amp; Database Engineering</h3>
+          <p class="desc">Engineered enterprise billing workflows and database optimizations for <strong>BharatBills</strong> (Enterprise Billing &amp; Accounting Platform).</p>
+          <ul>
+            <li>Engineered full-stack enterprise modules for <strong>BharatBills</strong> (Billing &amp; Accounting Platform), including customer invoicing, purchase workflows, and sales ledgers.</li>
+            <li>Designed and optimized relational <strong>MySQL database queries</strong> and indexes to process multi-tenant business transactions with sub-second execution speeds.</li>
+            <li>Implemented dynamic client-side interactions and integrated chart analytics dashboards to visualize revenue profitability and inventory turnover.</li>
+            <li>Conducted Exploratory Data Analysis (EDA) using <strong>Python (Pandas, NumPy)</strong> to audit transaction datasets for reporting anomalies.</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://github.com/apurv68" target="_blank" rel="noopener">GitHub Profile →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== TECHNICAL SKILLS ===== -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head gsap-reveal">
+        <p class="section-eyebrow mono">&lt;Technical Skills /&gt;</p>
+        <h2 class="section-title">Technologies &amp; Core Competencies</h2>
+      </div>
+      <div class="skills-grid">
+        
+        <div class="skill-block glass-card tilt-card">
+          <div class="card-content">
+            <h3>Languages</h3>
+            <div class="tag-list">
+              <span class="tag">JavaScript (ES6+)</span>
+              <span class="tag">Python</span>
+              <span class="tag">Java</span>
+              <span class="tag">C</span>
+              <span class="tag">SQL</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-block glass-card tilt-card">
+          <div class="card-content">
+            <h3>Frontend Development</h3>
+            <div class="tag-list">
+              <span class="tag">React.js</span>
+              <span class="tag">Vite</span>
+              <span class="tag">React Hooks</span>
+              <span class="tag">Context API</span>
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">Responsive UI</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-block glass-card tilt-card">
+          <div class="card-content">
+            <h3>Backend &amp; APIs</h3>
+            <div class="tag-list">
+              <span class="tag">Node.js</span>
+              <span class="tag">Express.js</span>
+              <span class="tag">RESTful APIs</span>
+              <span class="tag">Middleware</span>
+              <span class="tag">Flask</span>
+              <span class="tag">Async / Await</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-block glass-card tilt-card">
+          <div class="card-content">
+            <h3>Databases &amp; Cloud</h3>
+            <div class="tag-list">
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">Supabase (RLS)</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">MongoDB</span>
+              <span class="tag">SQL Triggers</span>
+              <span class="tag">Normalization</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-block glass-card tilt-card">
+          <div class="card-content">
+            <h3>AI &amp; Data Science</h3>
+            <div class="tag-list">
+              <span class="tag">TensorFlow (CNN)</span>
+              <span class="tag">Scikit-Learn</span>
+              <span class="tag">OpenCV</span>
+              <span class="tag">EasyOCR</span>
+              <span class="tag">Pandas</span>
+              <span class="tag">NumPy</span>
+              <span class="tag">Matplotlib</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-block glass-card tilt-card">
+          <div class="card-content">
+            <h3>Tools &amp; Core CS</h3>
+            <div class="tag-list">
+              <span class="tag">Git</span>
+              <span class="tag">GitHub</span>
+              <span class="tag">Docker</span>
+              <span class="tag">Postman</span>
+              <span class="tag">DSA</span>
+              <span class="tag">OOPs</span>
+              <span class="tag">DBMS</span>
+              <span class="tag">Operating Systems</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head gsap-reveal">
+        <p class="section-eyebrow mono">&lt;Projects /&gt;</p>
+        <h2 class="section-title">Featured Production &amp; Research Applications</h2>
+      </div>
+
+      <!-- Project 1: Agribandhu -->
+      <div class="project glass-card tilt-card gsap-reveal">
+        <div class="project-glow"></div>
+        <div class="card-content">
+          <div class="project-meta">
+            <span class="status-pill"><span class="pulse-dot"></span>AI + Full-Stack</span>
+            <span>·</span>
+            <span>React.js · Node.js · PostgreSQL · Supabase RLS · TensorFlow · REST APIs</span>
+          </div>
+          <h3>Agribandhu – Crop Disease Analytics &amp; AI Web Portal</h3>
+          <p class="desc">A full-stack agricultural intelligence platform integrating a deep learning model to classify 38 distinct crop leaf diseases and provide instant treatment recommendations with multi-tenant data protection.</p>
+          <ul>
+            <li>Architected a full-stack AI web portal integrating a <strong>TensorFlow deep learning model</strong> classifying <strong>38 plant diseases</strong> with treatment recommendations.</li>
+            <li>Designed a normalized relational schema in <strong>Supabase (PostgreSQL)</strong> with automated SQL triggers and <strong>Row-Level Security (RLS)</strong> policies for multi-tenant data privacy.</li>
+            <li>Built high-performance React dashboard components consuming backend REST APIs with sub-second response latency.</li>
+            <li>Implemented defensive error handling and validation pipelines for image payload uploads.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Project 2: Placement Drive Tracker -->
+      <div class="project glass-card tilt-card gsap-reveal">
+        <div class="project-glow"></div>
+        <div class="card-content">
+          <div class="project-meta">
+            <span class="status-pill"><span class="pulse-dot"></span>Full-Stack Web App</span>
+            <span>·</span>
+            <span>JavaScript (ES6+) · Express.js · REST APIs · Google Apps Script · CSS3</span>
+          </div>
+          <h3>Placement Drive Tracker &amp; Real-Time Recruitment Manager</h3>
+          <p class="desc">An enterprise college recruitment portal designed to track multiple company drives, candidate assessment stages, and synchronize live records with cloud spreadsheets.</p>
+          <ul>
+            <li>Engineered a full-stack recruitment portal featuring dynamic multi-criteria search filtering, live data indexing, and automated CSV export.</li>
+            <li>Constructed Express REST APIs configured with <strong>CORS middleware</strong>, JSON payload validation, and Google Apps Script spreadsheet synchronization.</li>
+            <li>Implemented defensive <code>try...catch</code> error handlers and conditional loading guards to prevent runtime crashes during async requests.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Project 3: BharatBills Engine -->
+      <div class="project glass-card tilt-card gsap-reveal">
+        <div class="project-glow"></div>
+        <div class="card-content">
+          <div class="project-meta">
+            <span class="status-pill"><span class="pulse-dot"></span>Enterprise System</span>
+            <span>·</span>
+            <span>PHP · MySQL · JavaScript · REST APIs · jQuery · Python EDA</span>
+          </div>
+          <h3>BharatBills – Enterprise Billing &amp; Accounting Platform</h3>
+          <p class="desc">Production financial and inventory accounting software developed during Software Engineer Internship at 30 Days Technologies (Bahadurgarh).</p>
+          <ul>
+            <li>Engineered full-stack modules for an Enterprise Billing &amp; Accounting system, including customer receipts, purchase workflows, and sales ledger reports.</li>
+            <li>Designed and optimized relational <strong>MySQL database queries</strong> and indexes to process multi-tenant business transactions with sub-second execution speeds.</li>
+            <li>Implemented dynamic client-side interactions and integrated chart analytics dashboards to visualize revenue profitability and inventory turnover.</li>
+            <li>Conducted Exploratory Data Analysis (EDA) using <strong>Python (Pandas, NumPy)</strong> to audit transaction datasets for reporting anomalies.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Project 4: Lane Violation ANPR -->
+      <div class="project glass-card tilt-card gsap-reveal">
+        <div class="project-glow"></div>
+        <div class="card-content">
+          <div class="project-meta">
+            <span class="status-pill"><span class="pulse-dot"></span>Computer Vision</span>
+            <span>·</span>
+            <span>Python · EasyOCR · OpenCV · Tracker · Flask</span>
+          </div>
+          <h3>Lane Violation Detection &amp; Automatic Number Plate Recognition (ANPR)</h3>
+          <p class="desc">Real-time computer vision monitoring system capable of vehicle counting, wrong-lane driving trajectory detection, and automated license plate optical extraction.</p>
+          <ul>
+            <li>Built a real-time computer vision monitoring system capable of vehicle counting, wrong-lane driving detection, and tracking vehicle trajectories.</li>
+            <li>Implemented <strong>Automatic Number Plate Recognition (ANPR)</strong> using <strong>EasyOCR &amp; OpenCV</strong> to extract license plate text from moving vehicles.</li>
+            <li>Developed a responsive Flask web dashboard to visualize live traffic analytics and display timestamped violation snapshots.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Project 5: Heart Disease ML System -->
+      <div class="project glass-card tilt-card gsap-reveal">
+        <div class="project-glow"></div>
+        <div class="card-content">
+          <div class="project-meta">
+            <span class="status-pill"><span class="pulse-dot"></span>Machine Learning</span>
+            <span>·</span>
+            <span>Python · Scikit-Learn · Pandas · NumPy · Matplotlib</span>
+          </div>
+          <h3>Heart Disease Clinical Risk Prediction System</h3>
+          <p class="desc">Predictive diagnostic machine learning system evaluating patient clinical metrics to classify cardiovascular disease risk across multiple supervised learning models.</p>
+          <ul>
+            <li>Developed predictive machine learning models to classify heart disease risk utilizing clinical patient metrics (cholesterol, blood pressure, heart rate).</li>
+            <li>Executed extensive feature engineering, data normalization, and comparative evaluation across <strong>Random Forest, SVM, and Logistic Regression</strong> algorithms.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== EDUCATION ===== -->
+  <section id="education">
+    <div class="wrap">
+      <div class="section-head gsap-reveal">
+        <p class="section-eyebrow mono">&lt;Education /&gt;</p>
+        <h2 class="section-title">Academic Background</h2>
+      </div>
+      <div class="edu-cert-grid gsap-reveal">
+        
+        <div class="edu-entry-list">
+          <div class="edu-entry line-in glass-card">
+            <div class="degree">Bachelor of Technology (B.Tech) — Computer Science and Engineering</div>
+            <div class="inst">ABES Institute of Technology (AKTU), Ghaziabad</div>
+            <div class="dates mono">2023 – 2027 · Current SGPA: 8.0 / 10.0</div>
+            <p class="focus">Focusing on Data Structures &amp; Algorithms, Object-Oriented Programming, Full-Stack Software Engineering, Database Management Systems, and Artificial Intelligence.</p>
+          </div>
+
+          <div class="edu-entry line-in glass-card" style="margin-top: 20px;">
+            <div class="degree">CBSE Class XII (Senior Secondary)</div>
+            <div class="inst">Silver Bells Public School, Shamli</div>
+            <div class="dates mono">2022 – 2023 · Percentage: 82.0%</div>
+            <p class="focus">Higher Secondary education with science &amp; mathematics foundation.</p>
+          </div>
+
+          <div class="edu-entry line-in glass-card" style="margin-top: 20px;">
+            <div class="degree">CBSE Class X (Secondary School)</div>
+            <div class="inst">Silver Bells Public School, Shamli</div>
+            <div class="dates mono">2020 – 2021 · Percentage: 75.0%</div>
+            <p class="focus">Secondary education with distinctions in mathematics and science coursework.</p>
+          </div>
+        </div>
+
+        <div class="cert-list">
+          <div class="cert-item glass-card tilt-card">
+            <div class="card-content cert-inner">
+              <div>
+                <strong>Full-Stack Web Development</strong>
+                <p style="color:var(--muted); font-size:12px; margin-top:2px;">Modern React.js &amp; Node.js Architecture</p>
+              </div>
+              <span class="cert-tag">CERTIFIED</span>
+            </div>
+          </div>
+
+          <div class="cert-item glass-card tilt-card">
+            <div class="card-content cert-inner">
+              <div>
+                <strong>Database Management Systems</strong>
+                <p style="color:var(--muted); font-size:12px; margin-top:2px;">DBMS, SQL Optimization &amp; Normalization</p>
+              </div>
+              <span class="cert-tag">DBMS</span>
+            </div>
+          </div>
+
+          <div class="cert-item glass-card tilt-card">
+            <div class="card-content cert-inner">
+              <div>
+                <strong>Python, Java &amp; C Programming</strong>
+                <p style="color:var(--muted); font-size:12px; margin-top:2px;">Object-Oriented Programming (OOPs) &amp; DSA</p>
+              </div>
+              <span class="cert-tag">CORE CS</span>
+            </div>
+          </div>
+
+          <div class="cert-item glass-card tilt-card">
+            <div class="card-content cert-inner">
+              <div>
+                <strong>Data Science &amp; EDA</strong>
+                <p style="color:var(--muted); font-size:12px; margin-top:2px;">NumPy, Pandas, Matplotlib Analytics</p>
+              </div>
+              <span class="cert-tag">DATA AI</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ACHIEVEMENTS ===== -->
+  <section id="achievements">
+    <div class="wrap">
+      <div class="section-head gsap-reveal">
+        <p class="section-eyebrow mono">&lt;Achievements /&gt;</p>
+        <h2 class="section-title">Key Milestones &amp; Highlights</h2>
+      </div>
+      <div class="skills-grid gsap-reveal">
+        
+        <div class="skill-block glass-card tilt-card">
+          <div class="card-content">
+            <h3>Enterprise Experience</h3>
+            <p style="color:var(--ink); font-size:15px; line-height:1.6; margin-bottom:8px;"><strong>Software Engineer Intern at 30 Days Technologies (Bahadurgarh).</strong></p>
+            <p style="color:var(--muted); font-size:14px;">Engineered core modules for BharatBills enterprise accounting software, processing multi-tenant relational database transactions with sub-second latency.</p>
+          </div>
+        </div>
+
+        <div class="skill-block glass-card tilt-card">
+          <div class="card-content">
+            <h3>AI &amp; Production Software</h3>
+            <p style="color:var(--ink); font-size:15px; line-height:1.6; margin-bottom:8px;"><strong>Built and deployed full-stack AI and computer vision software.</strong></p>
+            <p style="color:var(--muted); font-size:14px;">Architected Agribandhu (38-class crop disease classifier with Supabase RLS) and real-time vehicle lane violation detection with EasyOCR &amp; OpenCV.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <div class="wrap contact gsap-reveal">
+      <p class="section-eyebrow mono">&lt;Contact /&gt;</p>
+      <p class="contact-line">Actively seeking <span class="accent">Software Development Engineer (SDE)</span>, <span class="accent">Full-Stack Developer</span>, and <span class="accent">Internship</span> opportunities.</p>
+      
+      <div class="contact-links">
+        <a href="mailto:apurvgoel68@gmail.com" class="primary">✉ apurvgoel68@gmail.com</a>
+        <a href="tel:+918171274400">📞 +91 8171274400</a>
+        <a href="https://www.linkedin.com/in/apurv-goel-721716295" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/apurv68" target="_blank" rel="noopener">GitHub</a>
+        <a href="assets/Apurv_Goel_Resume.pdf" target="_blank" rel="noopener" download="Apurv_Goel_Resume.pdf">Download Resume</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <span>© 2026 Apurv Goel</span>
+  <span>Software Engineer | Full Stack | Machine Learning</span>
+</footer>
+
+<!-- CDN Libraries: Three.js & GSAP -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.4/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.4/dist/ScrollTrigger.min.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>
